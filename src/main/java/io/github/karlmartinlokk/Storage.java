@@ -4,13 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Storage {
-    private List<String> storage = new ArrayList<>();
+    private List<Expense> storage = new ArrayList<>();
 
-    public void addExpense(String expense) {
+    public void addExpense(Expense expense) {
         storage.add(expense);
     }
 
-    public List<String> getAll() {
+    public List<Expense> getAll() {
         return List.copyOf(storage);
     }
 }
