@@ -1,2 +1,25 @@
-# cli-expense-tracker
-my first java project to help me learn by doing
+# Java CLI Expense Tracker
+
+A small command line expense tracker written in plain Java. My first Java project, built with the goal of learning the basics of Java by doing before moving on to Spring Boot.
+
+## Requirements
+
+- JDK 17 or newer (developed on OpenJDK 25)
+- [Maven](https://maven.apache.org/) 3.x
+
+## Build and run
+
+```sh
+mvn compile
+java -cp target/classes io.github.karlmartinlokk.Main
+```
+
+You can also open the project in VS Code with the Extension Pack for Java and press Run on `Main.java`.
+
+## Docs
+
+See [docs/README.md](docs/README.md) for an example session, the commands, categories and project structure.
+
+## License
+
+[MIT](LICENSE)
