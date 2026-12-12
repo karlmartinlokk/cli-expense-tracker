@@ -58,9 +58,23 @@ public class Main {
             return;
         }
         String[] values = params.split("\\s+");
-        Category category = Category.valueOf(values[0]);
+        Category category;
+        try {
+            category = Category.valueOf(values[0].toUpperCase());
+        } catch (IllegalArgumentException err) {
+            System.out.print("\u001B[31mError: \u001B[0m");
+            System.out.println("Category must be one of the following: \nFOOD \nHOUSING \nENTERTAINMENT \nSUBSCRIPTION \nHEALTH \nTRANSPORTATION \nSHOPPING \nDEBT \nOTHER");
+            return;
+        }
         String description = String.join(" ", Arrays.copyOfRange(values, 1, values.length-1));
-        BigDecimal amount = new BigDecimal(values[values.length-1]);
+        BigDecimal amount;
+        try {
+            amount = new BigDecimal(values[values.length-1]);
+            if (amount.signum() == -1) {System.out.println("Expense amount must not be negative."); return;}
+        } catch (NumberFormatException err) {
+            System.out.println("Please enter a valid number for expense amount.");
+            return;
+        }
 
         storage.addExpense(new Expense(category, description, amount, LocalDate.now()));
         System.out.printf("Expense '%s' added!%n", description);
