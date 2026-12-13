@@ -30,8 +30,10 @@ public class Storage {
         nextId++;
     }
 
-    public void delExpense(int id) {
-        //storage.remove(id);
+    public boolean delExpense(int id) {
+        boolean success = storage.removeIf(e -> e.id() == id);
+        if (success) mapper.writeValue(filePath, storage);
+        return success;
     }
 
     public List<Expense> getAll() {

@@ -34,6 +34,7 @@ public class Main {
                     case "quit", "q" -> running = false;
                     case "list" -> printExpenses(storage);
                     case "add" -> newExpense(storage, params);
+                    case "delete" -> deleteExpense(storage, params);
                     default -> System.out.println("Unknown command, type '?' for help\n");
                 }
             }
@@ -77,8 +78,32 @@ public class Main {
         System.out.printf("Expense '%s' added!%n", description);
     }
 
-    private static void deleteExpense(Storage storage, Number id) {
+    private static void deleteExpense(Storage storage, String params) {
+        if (params == null || params.split("\\s+").length != 1) {
+            System.out.println("please enter proper format: 'delete {id}'");
+            return;
+        }
 
+        int id;
+        try {
+            id = Integer.parseInt(params);
+        } catch (NumberFormatException err) {
+            System.out.print("\u001B[31mError: \u001B[0m");
+            System.out.println("Invalid format, please enter an integer id.");
+            return;
+        }
+        if (id == 0 || id < 0) {
+            System.out.println("Enter a valid id."); 
+            return;
+        }
+
+        boolean success = storage.delExpense(id);
+        if (!success) {
+            System.out.print("\u001B[31mError: \u001B[0m");
+            System.out.println("No expense with id " + id);
+            return;
+        }
+        System.out.printf("Expense %d deleted!%n", id);
     }
 
     private static void summarizeExpenses() {
