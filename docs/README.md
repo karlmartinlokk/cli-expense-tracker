@@ -6,20 +6,25 @@
 Welcome to your CLI expenses tracker!
 
 Current expenses:
-CATEGORY                    DESCRIPTION     AMOUNT         DATE
-FOOD                             coffee       3.50   2026-12-11
-HOUSING                            rent     600.00   2026-12-11
+ ID     CATEGORY                    DESCRIPTION     AMOUNT         DATE
 
 > add FOOD lunch with friends 12.40
 Expense 'lunch with friends' added!
-> list
-CATEGORY                    DESCRIPTION     AMOUNT         DATE
-FOOD                             coffee       3.50   2026-12-11
-HOUSING                            rent     600.00   2026-12-11
-FOOD                 lunch with friends      12.40   2026-12-11
+> add housing rent 600
+Expense 'rent' added!
+> add food coffee 3.50
+Expense 'coffee' added!
+> delete 2
 
-> q
+Expense 2 deleted!
+> list
+ ID     CATEGORY                    DESCRIPTION     AMOUNT         DATE
+ 1      FOOD                 lunch with friends      12.40   2026-12-13
+ 3      FOOD                             coffee       3.50   2026-12-13
+
+> quit
 ```
+
 Amounts are stored as `BigDecimal` instead of `double`, so that floating-point rounding errors don't happen.
 
 ## Commands
@@ -28,12 +33,15 @@ The program reads commands in a loop until you quit.
 
 | Command | What it does |
 | --- | --- |
-| `list` | Shows all expenses as a table |
-| `add <CATEGORY> <description> <amount>` | Adds an expense dated today, e.g. `add FOOD lunch with friends 12.40` |
+| `list`, `ls`, `all` | Shows all expenses as a table |
+| `add <category> <description> <amount>` | Adds an expense dated today, e.g. `add FOOD lunch with friends 12.40` |
+| `delete <id>`, `remove <id>` | Deletes the expense with that id |
 | `?`, `help`, `info` | Lists the commands |
 | `quit`, `q` | Exits the program |
 
-In `add`, the first word is the category and the last word is the amount, so everything between them is read as the description, making it safe to use spaces (i.e multiple words) in it.
+In `add`, the first word is the category and the last word is the amount, so everything between them is read as the description, making it safe to use spaces (i.e multiple words) in it. The category can be typed in any case (`food` or `FOOD`). Negative amounts and unknown categories are rejected with an error message.
+
+Each expense gets an incremental id automatically, starting from 1. Ids aren't renumbered after a delete, so deleting an expense leaves a gap in the list.
 
 ### Categories
 
@@ -41,12 +49,22 @@ Default categories are:
 
 `FOOD`, `HOUSING`, `ENTERTAINMENT`, `SUBSCRIPTION`, `HEALTH`, `TRANSPORTATION`, `SHOPPING`, `DEBT`, `OTHER`
 
+## Storage
+
+Expenses are kept in memory while the program runs and saved to `expenses.json` after every change, so they survive a restart. The file is read once at startup and the contents are just a JSON list of expenses:
+
+```json
+[{"id":1,"category":"FOOD","description":"lunch with friends","amount":12.40,"date":"2026-12-13"}]
+```
+
+The file is in `.gitignore`, so your own expenses don't end up on Git(Hub).
+
 ## Project structure
 
 ```text
 src/main/java/io/github/karlmartinlokk/
 ├── Main.java       # command loop, input parsing and table output
-├── Expense.java    # record: category, description, amount, date
+├── Expense.java    # record: id, category, description, amount, date
 ├── Category.java   # enum of expense categories
-└── Storage.java    # in-memory list of expenses
+└── Storage.java    # list of expenses, saved to and loaded from expenses.json
 ```

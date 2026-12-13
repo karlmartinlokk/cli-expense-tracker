@@ -10,11 +10,12 @@ A small command line expense tracker written in plain Java. My first Java projec
 ## Build and run
 
 ```sh
-mvn compile
-java -cp target/classes io.github.karlmartinlokk.Main
+mvn compile exec:java -Dexec.mainClass=io.github.karlmartinlokk.Main
 ```
 
-You can also open the project in VS Code with the Extension Pack for Java and press Run on `Main.java`.
+Alternatively, you can also open the project in VS Code with the Extension Pack for Java and press Run on `Main.java`.
+
+Expenses are saved to an untracked file `expenses.json` in the folder you start the program from. The file is created the first time you add an expense.
 
 ## Docs
 
