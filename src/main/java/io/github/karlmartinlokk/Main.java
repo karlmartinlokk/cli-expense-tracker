@@ -2,6 +2,9 @@ package io.github.karlmartinlokk;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.Year;
+import java.time.YearMonth;
+import java.time.format.DateTimeParseException;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Scanner;
@@ -39,7 +42,7 @@ public class Main {
                     case "list", "ls", "all" -> printExpenses(storage);
                     case "add" -> newExpense(storage, params);
                     case "delete", "remove" -> deleteExpense(storage, params);
-                    case "summary", "sum" -> summarizeExpenses(expenseService);
+                    case "summary", "sum" -> summarizeExpenses(expenseService, params);
                     default -> System.out.println("Unknown command, type '?' for help\n");
                 }
             }
@@ -57,7 +60,7 @@ public class Main {
 
     private static void newExpense(Storage storage, String params) {
         if (params == null || params.split("\\s+").length < 3) {
-            System.out.println("please enter proper format: 'add {CATEGORY} {description} {amount}'");
+            System.out.println("Please enter proper format: 'add {CATEGORY} {description} {amount}'");
             return;
         }
         String[] values = params.split("\\s+");
@@ -85,7 +88,7 @@ public class Main {
 
     private static void deleteExpense(Storage storage, String params) {
         if (params == null || params.split("\\s+").length != 1) {
-            System.out.println("please enter proper format: 'delete {id}'");
+            System.out.println("Please enter proper format: 'delete {id}'");
             return;
         }
 
@@ -112,9 +115,37 @@ public class Main {
         System.out.printf("Expense %d deleted!%n", id);
     }
 
-    private static void summarizeExpenses(ExpenseService expenseService) {
-        Map<Category, BigDecimal> summary = expenseService.summary();
-        System.out.println(summary);
+    private static void summarizeExpenses(ExpenseService expenseService, String params) {
+        Map<Category, BigDecimal> summary;
+
+        if (params == null) {
+            summary = expenseService.summary(null);
+        } else {
+            if (params.split("\\s+").length != 1) {
+                System.out.println("Please enter proper format: 'summary {YYYY-MM}'");
+                return;
+            }
+
+            YearMonth yearMonth;
+            try {
+                yearMonth = YearMonth.parse(params);
+            } catch (DateTimeParseException err) {
+                System.out.print("\u001B[31mError: \u001B[0m");
+                System.out.println("Please enter proper format: 'summary {YYYY-MM}'");
+                return;
+            }
+
+            summary = expenseService.summary(yearMonth);
+        }
+
+        System.out.println();
+        System.out.printf("\033[1;33m%-14s %10s\033[0m%n", "CATEGORY", "AMOUNT");
+        if (summary.isEmpty()) {
+            System.out.printf("No expenses found for period %s!\n", params);
+        } else {
+            summary.forEach((key, value) -> System.out.printf("%-14s %10.2f%n", key, value));
+        }
+        System.out.println();
     }
 
     private static void listCommands() {
@@ -122,6 +153,7 @@ public class Main {
         System.out.println("'list', 'ls', 'all' - show all expenses");
         System.out.println("'add' - add an expense to table");
         System.out.println("'delete', 'remove' - delete an expense from table");
+        System.out.println("'summary', 'sum' - show summary of expenses for lifetime or month (optional argument {YYYY-MM})");
         System.out.println();
         System.out.println("'quit', 'q' - exit program");
         System.out.println("'?', 'help', 'info' - list commands");

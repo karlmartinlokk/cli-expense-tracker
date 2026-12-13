@@ -36,12 +36,30 @@ The program reads commands in a loop until you quit.
 | `list`, `ls`, `all` | Shows all expenses as a table |
 | `add <category> <description> <amount>` | Adds an expense dated today, e.g. `add FOOD lunch with friends 12.40` |
 | `delete <id>`, `remove <id>` | Deletes the expense with that id |
+| `summary [YYYY-MM]`, `sum [YYYY-MM]` | Shows the total per category for one month, or for all time if no month is given |
 | `?`, `help`, `info` | Lists the commands |
 | `quit`, `q` | Exits the program |
 
 In `add`, the first word is the category and the last word is the amount, so everything between them is read as the description, making it safe to use spaces (i.e multiple words) in it. The category can be typed in any case (`food` or `FOOD`). Negative amounts and unknown categories are rejected with an error message.
 
 Each expense gets an incremental id automatically, starting from 1. Ids aren't renumbered after a delete, so deleting an expense leaves a gap in the list.
+
+### Summary
+
+`summary` adds up the amounts per category. Without a month it covers every expense, and with a month in `YYYY-MM` format it covers only that month. Categories with no expenses in that period are left out.
+
+```text
+> summary
+
+CATEGORY           AMOUNT
+TRANSPORTATION       1.50
+FOOD                15.90
+
+> summary 2026-11
+
+CATEGORY           AMOUNT
+TRANSPORTATION       1.50
+```
 
 ### Categories
 
@@ -63,8 +81,10 @@ The file is in `.gitignore`, so your own expenses don't end up on Git(Hub).
 
 ```text
 src/main/java/io/github/karlmartinlokk/
-├── Main.java       # command loop, input parsing and table output
-├── Expense.java    # record: id, category, description, amount, date
-├── Category.java   # enum of expense categories
-└── Storage.java    # list of expenses, saved to and loaded from expenses.json
+├── Main.java                   # command loop, input parsing and table output
+├── Expense.java                # record: id, category, description, amount, date
+├── Category.java               # enum of expense categories
+├── Storage.java                # list of expenses, saved to and loaded from expenses.json
+└── service/
+    └── ExpenseService.java     # calculations, such as the totals for summary
 ```
