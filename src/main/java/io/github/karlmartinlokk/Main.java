@@ -9,8 +9,6 @@ public class Main {
     public static void main(String[] args) {
 
         Storage storage = new Storage();
-        storage.addExpense(new Expense(Category.FOOD, "coffee", new BigDecimal("3.50"), LocalDate.now()));
-        storage.addExpense(new Expense(Category.HOUSING, "rent", new BigDecimal("600"), LocalDate.now()));
 
         String intro = "Welcome to your CLI expenses tracker!";
         System.out.println("\n"+ "\033[1;32m" + intro + "\033[0m" + "\n");
@@ -52,7 +50,6 @@ public class Main {
     }
 
     private static void newExpense(Storage storage, String params) {
-        // TODO: add error handling
         if (params == null || params.split("\\s+").length < 3) {
             System.out.println("please enter proper format: 'add {CATEGORY} {description} {amount}'");
             return;
@@ -78,6 +75,10 @@ public class Main {
 
         storage.addExpense(new Expense(category, description, amount, LocalDate.now()));
         System.out.printf("Expense '%s' added!%n", description);
+    }
+
+    private static void deleteExpense(Storage storage, Number id) {
+
     }
 
     private static void listCommands() {
