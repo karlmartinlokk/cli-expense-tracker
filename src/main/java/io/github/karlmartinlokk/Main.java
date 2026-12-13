@@ -41,10 +41,10 @@ public class Main {
     }
 
     private static void printExpenses(Storage storage) {
-        System.out.printf("\033[1m%-14s %24s %10s   %10s %n\033[0m", "CATEGORY", "DESCRIPTION", "AMOUNT", "DATE");
+        System.out.printf("\033[1m %-6s %-14s %24s %10s   %10s %n\033[0m", "ID", "CATEGORY", "DESCRIPTION", "AMOUNT", "DATE");
         for (Expense expense : storage.getAll()) {
             String description = (expense.description().length() > 24) ? expense.description().substring(0, 21) + "..." : expense.description();
-            System.out.printf("%-14s %24s %10.2f   %-10s %n", expense.category(), description, expense.amount(), expense.date());
+            System.out.printf(" %-6d %-14s %24s %10.2f   %-10s %n", expense.id(), expense.category(), description, expense.amount(), expense.date());
         }
         System.out.println();
     }
@@ -73,11 +73,15 @@ public class Main {
             return;
         }
 
-        storage.addExpense(new Expense(category, description, amount, LocalDate.now()));
+        storage.addExpense(category, description, amount, LocalDate.now());
         System.out.printf("Expense '%s' added!%n", description);
     }
 
     private static void deleteExpense(Storage storage, Number id) {
+
+    }
+
+    private static void summarizeExpenses() {
 
     }
 
