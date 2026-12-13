@@ -32,9 +32,9 @@ public class Main {
                     case "" -> {System.out.println();}
                     case "?", "help", "info" -> listCommands();
                     case "quit", "q" -> running = false;
-                    case "list" -> printExpenses(storage);
+                    case "list", "ls", "all" -> printExpenses(storage);
                     case "add" -> newExpense(storage, params);
-                    case "delete" -> deleteExpense(storage, params);
+                    case "delete", "remove" -> deleteExpense(storage, params);
                     default -> System.out.println("Unknown command, type '?' for help\n");
                 }
             }
@@ -89,11 +89,12 @@ public class Main {
             id = Integer.parseInt(params);
         } catch (NumberFormatException err) {
             System.out.print("\u001B[31mError: \u001B[0m");
-            System.out.println("Invalid format, please enter an integer id.");
+            System.out.println("Invalid format, please enter an integer for id.");
             return;
         }
         if (id == 0 || id < 0) {
-            System.out.println("Enter a valid id."); 
+            System.out.print("\u001B[31mError: \u001B[0m");
+            System.out.println("Id must be a positive integer."); 
             return;
         }
 
@@ -112,9 +113,9 @@ public class Main {
 
     private static void listCommands() {
         System.out.println();
-        System.out.println("'list' - show all expenses");
+        System.out.println("'list', 'ls', 'all' - show all expenses");
         System.out.println("'add' - add an expense to table");
-        System.out.println("'delete' - delete an expense from table");
+        System.out.println("'delete', 'remove' - delete an expense from table");
         System.out.println();
         System.out.println("'quit', 'q' - exit program");
         System.out.println("'?', 'help', 'info' - list commands");
