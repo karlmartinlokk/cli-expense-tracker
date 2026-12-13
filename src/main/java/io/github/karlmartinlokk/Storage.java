@@ -19,7 +19,11 @@ public class Storage {
     public Storage() {
         if (Files.exists(filePath)) {
             storage = mapper.readValue(filePath, new TypeReference<List<Expense>>() {});
-            nextId = storage.stream().mapToInt(Expense::id).max().orElse(0) + 1;
+            nextId = storage.stream()
+                .mapToInt(Expense::id)
+                .max()
+                .orElse(0) 
+                + 1;
         }
 
     }

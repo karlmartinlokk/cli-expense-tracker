@@ -3,12 +3,16 @@ package io.github.karlmartinlokk;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.Map;
 import java.util.Scanner;
+
+import io.github.karlmartinlokk.service.ExpenseService;
 
 public class Main {
     public static void main(String[] args) {
 
         Storage storage = new Storage();
+        ExpenseService expenseService = new ExpenseService(storage);
 
         String intro = "Welcome to your CLI expenses tracker!";
         System.out.println("\n"+ "\033[1;32m" + intro + "\033[0m" + "\n");
@@ -35,6 +39,7 @@ public class Main {
                     case "list", "ls", "all" -> printExpenses(storage);
                     case "add" -> newExpense(storage, params);
                     case "delete", "remove" -> deleteExpense(storage, params);
+                    case "summary", "sum" -> summarizeExpenses(expenseService);
                     default -> System.out.println("Unknown command, type '?' for help\n");
                 }
             }
@@ -107,8 +112,9 @@ public class Main {
         System.out.printf("Expense %d deleted!%n", id);
     }
 
-    private static void summarizeExpenses() {
-
+    private static void summarizeExpenses(ExpenseService expenseService) {
+        Map<Category, BigDecimal> summary = expenseService.summary();
+        System.out.println(summary);
     }
 
     private static void listCommands() {
